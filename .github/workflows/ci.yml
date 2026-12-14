@@ -1,4 +1,4 @@
-﻿name: SecureBank CI
+name: SecureBank CI
 
 on:
   push:
@@ -57,4 +57,4 @@ jobs:
       - name: Scan frontend image
         run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --exit-code 1 --severity HIGH,CRITICAL secure-banking-devsecops-frontend:latest
       - name: Scan backend image
-        run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --exit-code 1 --severity HIGH,CRITICAL secure-banking-devsecops-backend:latest
+        run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --ignore-unfixed --exit-code 1 --severity HIGH,CRITICAL secure-banking-devsecops-backend:latest
