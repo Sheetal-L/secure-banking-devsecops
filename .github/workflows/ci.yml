@@ -1,4 +1,4 @@
-name: SecureBank CI
+﻿name: SecureBank CI
 
 on:
   push:
@@ -27,6 +27,7 @@ jobs:
           node-version: '22'
       - run: cd frontend && npm ci
       - run: cd frontend && npm run build
+
   sast-bandit:
     runs-on: ubuntu-latest
     steps:
@@ -36,6 +37,7 @@ jobs:
           python-version: '3.12'
       - run: pip install bandit
       - run: bandit -r backend/app -ll
+
   dependency-scan:
     runs-on: ubuntu-latest
     steps:
@@ -49,67 +51,10 @@ jobs:
   container-scan:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
+      - uses: actions/checkout@v4
       - name: Build Docker images
         run: docker compose build
-
       - name: Scan frontend image
-        run: |
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --exit-code 1 --severity HIGH,CRITICAL secure-banking-devsecops-frontend:latest
-
+        run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --exit-code 1 --severity HIGH,CRITICAL secure-banking-devsecops-frontend:latest
       - name: Scan backend image
-        run: |
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --exit-code 1 --severity HIGH,CRITICAL secure-banking-devsecops-backend:latest
-
-  container-scan:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Build Docker images
-        run: docker compose build
-
-      - name: Scan frontend image
-        run: |
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --exit-code 1 --severity HIGH,CRITICAL secure-banking-devsecops-frontend:latest
-
-      - name: Scan backend image
-        run: |
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --exit-code 1 --severity HIGH,CRITICAL secure-banking-devsecops-backend:latest
-
-  container-scan:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Build Docker images
-        run: docker compose build
-
-      - name: Scan frontend image
-        run: |
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --exit-code 1 --severity HIGH,CRITICAL secure-banking-devsecops-frontend:latest
-
-      - name: Scan backend image
-        run: |
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --exit-code 1 --severity HIGH,CRITICAL secure-banking-devsecops-backend:latest
-
-  container-scan:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Build Docker images
-        run: docker compose build
-
-      - name: Scan frontend image
-        run: |
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --exit-code 1 --severity HIGH,CRITICAL secure-banking-devsecops-frontend:latest
-
-      - name: Scan backend image
-        run: |
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --exit-code 1 --severity HIGH,CRITICAL secure-banking-devsecops-backend:latest
+        run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --exit-code 1 --severity HIGH,CRITICAL secure-banking-devsecops-backend:latest
